@@ -26,6 +26,16 @@ def _load_dotenv(path: str = ".env") -> None:
         os.environ.setdefault(key, value)
 
 
+def normalize_database_url(url: str) -> str:
+    """Hosting dashboards hand out ``postgresql://`` or ``postgres://`` URLs. This app uses the psycopg v3
+    driver, so make that explicit (SQLAlchemy would otherwise look for the older psycopg2 driver)."""
+    url = url.strip()
+    for plain in ("postgresql://", "postgres://"):
+        if url.startswith(plain):
+            return "postgresql+psycopg://" + url[len(plain):]
+    return url
+
+
 class Settings(BaseModel):
     app_name: str = "Chai Hut API"
     environment: str = "development"
@@ -39,6 +49,11 @@ class Settings(BaseModel):
     default_gst_rate: Decimal = Decimal("5.00")
     manager_sales_window_days: int = Field(default=7, ge=1, le=366)
     cors_origins: list[str] = Field(default_factory=list)
+
+    @field_validator("database_url")
+    @classmethod
+    def _normalize_database_url(cls, v: str) -> str:
+        return normalize_database_url(v)
 
     @field_validator("cors_origins", mode="before")
     @classmethod

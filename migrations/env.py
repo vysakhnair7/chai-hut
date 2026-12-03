@@ -7,7 +7,7 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import create_engine, pool
 
-from app.core.config import _load_dotenv
+from app.core.config import _load_dotenv, normalize_database_url
 from app.models import Base  # imports every model, so metadata is complete
 
 config = context.config
@@ -22,7 +22,7 @@ def _database_url() -> str:
     url = os.environ.get("DATABASE_URL")
     if not url:
         raise RuntimeError("DATABASE_URL is not set (see .env.example)")
-    return url
+    return normalize_database_url(url)
 
 
 def run_migrations_offline() -> None:

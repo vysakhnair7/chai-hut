@@ -178,7 +178,6 @@ information, so please report it.
 * [`frontend/README.md`](frontend/README.md) – the web app: scripts, configuration, structure, known gaps
 * [`frontend/docs/`](frontend/docs/) – API mapping (and where the spec and backend differ), architecture, plan
 * [`docs/DEPLOY.md`](docs/DEPLOY.md) – *optional, not needed to run locally*: putting it online (Supabase database + Render + Netlify)
-* [`CLAUDE.md`](CLAUDE.md) – conventions for working on the code (also useful for AI coding assistants)
 * Backend reference (permissions, business rules, layout): sections 1–6 below
 
 ---------------------------------------------------------------------------------------------
